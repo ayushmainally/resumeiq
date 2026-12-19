@@ -60,7 +60,7 @@ def home():
 @app.route("/api/jobs")
 def jobs():
     return jsonify(trained=sorted(j for j in JOB_SKILLS if j in TRAINED_JOBS),
-                   new=sorted(NEW_JOBS))
+                   new=sorted(NEW_JOBS), ocr=ocr.available())
 
 
 @app.route("/api/analyze", methods=["POST"])
