@@ -6,7 +6,7 @@ import re
 
 import joblib
 
-from skills_data import ALIASES, JOB_SKILLS, NEW_JOBS, RESOURCES, WEEKS, youtube_link
+from skills_data import ALIASES, JOB_SKILLS, NEW_JOBS, RESOURCES, TECH_JOBS, WEEKS, youtube_link
 
 model = joblib.load("model.joblib")          # the brain made by train.py
 TRAINED_JOBS = set(model.classes_)
@@ -22,7 +22,8 @@ def clean(t):  # same cleaning as train.py
 
 
 def _has(text, word):
-    pattern = r"(?<![a-z0-9+#.])" + re.escape(word) + r"(?![a-z0-9+#])"
+    plural = r"(?:s|es)?" if word[-1].isalpha() else ""  # loan also matches loans
+    pattern = r"(?<![a-z0-9+#.])" + re.escape(word) + plural + r"(?![a-z0-9+#])"
     return re.search(pattern, text) is not None
 
 
@@ -60,6 +61,13 @@ def skill_gap(job, found):
     return {"job": job, "match": round(100 * len(have) / len(needed)), "have": have, "missing": missing}
 
 
+def skill_ranking(found):
+    """Which jobs fit best by skills alone, across ALL jobs (including the newer ones)?"""
+    rows = [{"job": j, "percent": round(100 * len([s for s in need if s in found]) / len(need))}
+            for j, need in JOB_SKILLS.items()]
+    return sorted(rows, key=lambda r: -r["percent"])[:3]
+
+
 def learning_path(missing):
     """Missing skills in priority order, with time and free resources."""
     path, total = [], 0
@@ -94,10 +102,15 @@ def resume_score(text, found):
 def analyze(text, desired_job=None):
     found = find_skills(text)
     top3 = predict_top3(text)
-    best_job = top3[0]["job"]
+    by_skills = skill_ranking(found)
+    # If the trained AI is unsure (it may never have seen this kind of resume), trust the skills instead
+    use_skills = top3[0]["percent"] < 40 and by_skills[0]["percent"] >= 50 and by_skills[0]["job"] in TECH_JOBS
+    best_job = by_skills[0]["job"] if use_skills else top3[0]["job"]
     result = {
         "skills_found": found,
         "top3": top3,
+        "by_skills": by_skills,
+        "best_source": "skills" if use_skills else "model",
         "score": resume_score(text, found),
         "best_fit": skill_gap(best_job, found),
         "desired": None,
@@ -109,7 +122,7 @@ def analyze(text, desired_job=None):
         gap["ai_checked"] = desired_job in TRAINED_JOBS          # was the AI trained on this job?
         gap["ai_percent"] = next((t["percent"] for t in predict_top3(text) if t["job"] == desired_job), None)
         gap["is_new_job"] = desired_job in NEW_JOBS
-        gap["ai_says_best"] = best_job
+        gap["ai_says_best"] = top3[0]["job"]
         result["desired"] = gap
     return result
 

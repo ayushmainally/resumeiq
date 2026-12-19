@@ -251,6 +251,8 @@ function render(r){
     else if(d.ai_says_best !== d.job) note = `You aimed for ${esc(d.job)}, but the AI thinks your resume reads more like <b>${esc(d.ai_says_best)}</b> (${top.percent}%). The skill plan below still shows how to move toward ${esc(d.job)}.`;
     else note = `The AI agrees: your resume reads like <b>${esc(d.job)}</b> (${top.percent}%).`;
   }
+  if(!d && r.best_source === "skills") note = `The trained AI is not sure here (${esc(top.job)}, ${top.percent}%), because it never saw resumes like this. So the headline comes from matching your skills against all ${54} jobs.`;
+  const sbars = r.by_skills.map(t => `<div class="bar"><span>${esc(t.job)}</span><div class="track"><i style="width:${t.percent}%"></i></div><span class="num">${t.percent}%</span></div>`).join("");
   const bars = r.top3.map(t => `<div class="bar"><span>${esc(t.job)}</span><div class="track"><i style="width:${t.percent}%"></i></div><span class="num">${t.percent}%</span></div>`).join("");
   const L = m.learning;
   const steps = L.steps.map(s => `<li data-n="${s.step}"><b>${esc(s.skill)}</b><span class="wk">about ${s.weeks} ${s.weeks>1?"weeks":"week"}</span>
@@ -266,7 +268,9 @@ function render(r){
   <section class="r">
     ${note ? `<div class="note">${note}</div>` : ""}
     <h3>What the AI thinks your resume is</h3>
-    <p class="sub" style="margin-bottom:8px">Top 3 job matches from the model we trained.</p>${bars}
+    <p class="sub" style="margin-bottom:8px">Top 3 job matches from the model we trained. Percent shows how sure it is.</p>${bars}
+    <h3 style="margin-top:26px">Best matches by skills</h3>
+    <p class="sub" style="margin-bottom:8px">Checked against all 54 jobs, including the newer ones the AI was not trained on.</p>${sbars}
   </section>
   <section class="r">
     <h3>${m.missing.length ? `Your learning plan for ${esc(m.job)}` : "You have every skill on our list"}</h3>
