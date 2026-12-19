@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ResumeIQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF1F6; --paper:#fff; --ink:#0E1A2B; --muted:#5A667A; --line:#D5DBE6;
+  --blue:#1F3DFF; --blue-soft:#E4E9FF; --green:#0E9F6E; --amber:#E8890C; --amber-soft:#FFF1DC;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Instrument Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 40px;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{font:800 26px var(--display);letter-spacing:-.02em}
+.brand span{color:var(--blue)}
+nav{display:flex;gap:6px}
+nav button{font:600 16px var(--body);background:none;border:0;padding:9px 16px;border-radius:8px;color:var(--muted);cursor:pointer}
+nav button[aria-current=true]{background:var(--blue-soft);color:var(--blue)}
+main{max-width:1320px;margin:0 auto;padding:36px 40px 80px}
+.view{display:none}.view.on{display:block}
+.layout{display:grid;grid-template-columns:380px 1fr;gap:48px;align-items:start}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.1}
+h2{font-size:30px;margin-bottom:6px}
+h3{font-size:21px;margin-bottom:10px}
+.sub{color:var(--muted);margin-bottom:22px;max-width:60ch}
+
+/* input panel */
+.panel{position:sticky;top:96px}
+.sheet{display:block;border:2px dashed #9AA6BD;border-radius:16px;padding:34px 22px;text-align:center;background:var(--paper);cursor:pointer;transition:border-color .15s,background .15s}
+.sheet:hover,.sheet.drag{border-color:var(--blue);background:var(--blue-soft)}
+.sheet b{font:600 19px var(--display);display:block;margin-bottom:4px}
+.sheet small{color:var(--muted)}
+.sheet input{position:absolute;opacity:0;width:1px;height:1px}
+.fname{margin-top:12px;font-weight:600;color:var(--green);word-break:break-all}
+label.l{display:block;font-weight:600;margin:22px 0 6px}
+select,textarea{width:100%;font:400 16px var(--body);padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+details{margin-top:16px}summary{cursor:pointer;color:var(--blue);font-weight:500}
+.go{width:100%;margin-top:24px;font:600 18px var(--body);padding:15px;border:0;border-radius:10px;background:var(--blue);color:#fff;cursor:pointer;transition:transform .1s}
+.go:active{transform:scale(.98)}.go:disabled{opacity:.6;cursor:wait}
+.err{margin-top:14px;padding:12px 14px;border-radius:8px;background:var(--amber-soft);color:#7A4400;display:none}
+.link{background:none;border:0;color:var(--blue);font:500 15px var(--body);cursor:pointer;padding:6px 0}
+
+/* results */
+#out{scroll-margin-top:100px}
+.empty{padding:20px 0 0;max-width:640px}
+.try{font:600 16px var(--body);padding:11px 18px;border-radius:9px;border:2px solid var(--blue);background:none;color:var(--blue);cursor:pointer;margin-bottom:34px}
+.try:hover{background:var(--blue-soft)}
+.example{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 26px 20px;margin-bottom:34px}
+.ex-cap{display:inline-block;font-size:14px;font-weight:600;color:var(--muted);background:var(--bg);padding:3px 10px;border-radius:5px;margin-bottom:12px}
+.ex-hero{font:800 34px/1.1 var(--display);letter-spacing:-.02em;margin-bottom:12px}.ex-hero em{font-style:normal;color:var(--blue)}
+.ex-plan{margin-top:12px;color:var(--muted);font-size:15px}
+ol.how{list-style:none;padding:0;display:grid;gap:12px;margin-bottom:26px;counter-reset:h}
+ol.how li{counter-increment:h;display:flex;gap:14px;align-items:baseline}
+ol.how li::before{content:counter(h);flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font:600 14px/28px var(--body);text-align:center}
+.trained{color:var(--muted);font-size:15px}
+.empty h2{font-size:42px;margin-bottom:12px}
+.hero{font:800 clamp(38px,5vw,64px)/1 var(--display);letter-spacing:-.03em;margin-bottom:22px}
+.hero em{font-style:normal;color:var(--blue)}
+.strip{display:flex;gap:6px;margin:6px 0 14px}
+.seg{flex:1;height:18px;border-radius:4px;background:var(--line);transform-origin:left;transition:background .3s}
+.seg.have{background:var(--green)}
+.seg.pop{animation:pop .5s both}
+@keyframes pop{from{transform:scaleY(.2);background:var(--line)}to{transform:scaleY(1)}}
+.legend{display:flex;gap:22px;color:var(--muted);font-size:15px;margin-bottom:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chip{padding:5px 11px;border-radius:5px;font-size:15px;font-weight:500;background:#E3F5EE;color:#0A6B4A}
+.chip.miss{background:var(--amber-soft);color:#7A4400}
+.chip.plain{background:#E6EAF2;color:var(--ink)}
+section.r{padding:30px 0;border-top:1px solid var(--line)}
+section.r:first-of-type{border-top:0;padding-top:0}
+.note{background:var(--blue-soft);padding:14px 16px;border-radius:10px;margin-bottom:22px}
+.bar{display:grid;grid-template-columns:200px 1fr 64px;gap:14px;align-items:center;margin:9px 0;font-size:16px}
+.track{height:12px;background:var(--line);border-radius:4px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--blue);border-radius:4px}
+.track.w i{background:var(--amber)}
+.num{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+ol.path{list-style:none;padding:0;border-left:3px solid var(--line);margin-left:8px}
+ol.path li{padding:0 0 22px 26px;position:relative}
+ol.path li::before{content:attr(data-n);position:absolute;left:-17px;top:0;width:31px;height:31px;border-radius:50%;background:var(--blue);color:#fff;font:600 15px/31px var(--body);text-align:center}
+ol.path b{font:600 19px var(--display)}
+ol.path .wk{color:var(--muted);margin-left:8px;font-size:15px}
+ol.path .lk{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:4px;font-size:15px}
+.scorebox{display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+.ring{width:130px;height:130px;flex:none}
+.ring text{font:800 38px var(--display);fill:var(--ink)}
+ul.tips{padding-left:20px}ul.tips li{margin:5px 0}
+
+/* dashboard + history */
+.facts{display:flex;flex-wrap:wrap;margin:26px 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fact{flex:1 1 200px;padding:22px 24px 22px 0}
+.fact+.fact{padding-left:24px;border-left:1px solid var(--line)}
+.fact b{display:block;font:800 52px/1 var(--display);letter-spacing:-.03em}
+.fact span{color:var(--muted);font-size:15px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:30px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px}
+th{text-align:left;color:var(--muted);font-weight:500;padding:10px;border-bottom:2px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line)}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--blue-soft)}
+@media(max-width:980px){.layout{grid-template-columns:1fr;gap:28px}.panel{position:static}.twocol{grid-template-columns:1fr}.bar{grid-template-columns:130px 1fr 56px}header{padding:14px 18px}main{padding:24px 18px 60px}.fact+.fact{border-left:0;padding-left:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Resume<span>IQ</span></div>
+  <nav aria-label="Main">
+    <button data-view="analyze" aria-current="true">Analyze</button>
+    <button data-view="dash">Dashboard</button>
+    <button data-view="history">History</button>
+  </nav>
+</header>
+<main>
+
+<!-- ANALYZE -->
+<div id="view-analyze" class="view on">
+ <div class="layout">
+  <aside class="panel">
+    <label class="sheet" id="sheet">
+      <b>Drop your resume here</b>
+      <small>PDF, photo (PNG or JPG) or .txt. Scans work too.</small>
+      <input type="file" id="file" accept=".pdf,.txt,.png,.jpg,.jpeg">
+      <div class="fname" id="fname"></div>
+    </label>
+    <details id="paste"><summary>Or paste your resume text</summary>
+      <textarea id="text" placeholder="Paste your resume text here"></textarea>
+      <button class="link" id="sample" type="button">Fill in a sample resume</button>
+    </details>
+    <label class="l" for="desired">Job you want</label>
+    <select id="desired"><option value="">Let the AI decide</option></select>
+    <button class="go" id="go">Analyze my resume</button>
+    <div class="err" id="err" role="alert"></div>
+  </aside>
+  <div id="out">
+    <div class="empty" id="empty">
+      <h2>See how ready you are for the job you want.</h2>
+      <p class="sub">Upload a resume and pick a job. You get a readiness score, the skills you are missing, a step-by-step plan to learn them, and a score for the resume itself.</p>
+      <button class="try" id="try" type="button">Try it with a sample resume</button>
+
+      <div class="example" aria-label="Example result">
+        <div class="ex-cap">Example result</div>
+        <div class="ex-hero"><em>60%</em> ready for Data Analyst</div>
+        <div class="strip"><div class="seg have"></div><div class="seg have"></div><div class="seg have"></div><div class="seg have"></div><div class="seg have"></div><div class="seg have"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div></div>
+        <div class="chips"><span class="chip">excel</span><span class="chip">sql</span><span class="chip">python</span><span class="chip miss">power bi</span><span class="chip miss">tableau</span><span class="chip miss">statistics</span></div>
+        <p class="ex-plan"><b>Then:</b> a plan with the missing skills in order, time needed, and free courses for each.</p>
+      </div>
+
+      <ol class="how">
+        <li><b>Upload</b> your resume as a PDF or photo, or paste the text.</li>
+        <li><b>Choose</b> the job you want, or let the AI decide.</li>
+        <li><b>Follow</b> the plan to close the gaps.</li>
+      </ol>
+      <p class="trained" id="trained"></p>
+    </div>
+  </div>
+ </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="view-dash" class="view">
+  <h2>How the AI performs</h2>
+  <p class="sub">Numbers from testing on resumes the AI never saw while learning.</p>
+  <div id="dash"></div>
+</div>
+
+<!-- HISTORY -->
+<div id="view-history" class="view">
+  <h2>Past analyses</h2>
+  <p class="sub">Saved in the backend. Click a row to open the full result again.</p>
+  <div id="hist"></div>
+</div>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SAMPLE = `Priya Sharma | priya@example.com | +91 98765 43210 | github.com/priya
+Summary: Second-year student interested in data and AI.
+Education: B.Tech in Artificial Intelligence and Machine Learning, 2027.
+Skills: Python, SQL, Excel, pandas, numpy, data visualization, statistics, git.
+Projects: Built a sales dashboard that cut reporting time by 40%. Trained a machine learning model with scikit-learn to predict house prices with 85% accuracy. Cleaned data of 20000 rows.
+Internship: Data intern for 2 months, analysed customer data using SQL and Excel.`;
+
+/* ---------- navigation ---------- */
+function show(v){
+  document.querySelectorAll(".view").forEach(e => e.classList.toggle("on", e.id === "view-"+v));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.view === v));
+  if(v === "dash") loadDash();
+  if(v === "history") loadHist();
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.view));
+
+/* ---------- inputs ---------- */
+fetch("/api/jobs").then(r => r.json()).then(j => {
+  const opt = a => a.map(x => `<option>${esc(x)}</option>`).join("");
+  $("#desired").insertAdjacentHTML("beforeend",
+    `<optgroup label="Jobs the AI was trained on">${opt(j.trained)}</optgroup>
+     <optgroup label="Newer jobs (matched by skill list)">${opt(j.new)}</optgroup>`);
+});
+const fileIn = $("#file"), sheet = $("#sheet");
+fileIn.onchange = () => $("#fname").textContent = fileIn.files[0] ? fileIn.files[0].name : "";
+["dragover","dragenter"].forEach(e => sheet.addEventListener(e, ev => {ev.preventDefault(); sheet.classList.add("drag");}));
+["dragleave","drop"].forEach(e => sheet.addEventListener(e, ev => {ev.preventDefault(); sheet.classList.remove("drag");}));
+sheet.addEventListener("drop", ev => {fileIn.files = ev.dataTransfer.files; fileIn.onchange();});
+$("#sample").onclick = () => $("#text").value = SAMPLE;
+
+$("#go").onclick = async () => {
+  const err = $("#err"); err.style.display = "none";
+  if(!fileIn.files[0] && !$("#text").value.trim()){ err.textContent = "Add a resume first: upload a file or paste the text."; err.style.display = "block"; return; }
+  const fd = new FormData();
+  if(fileIn.files[0]) fd.append("file", fileIn.files[0]); else fd.append("text", $("#text").value);
+  fd.append("desired", $("#desired").value);
+  const btn = $("#go"); btn.disabled = true; btn.textContent = "Reading your resume... (scans take a few seconds more)";
+  try{
+    const res = await fetch("/api/analyze", {method:"POST", body:fd});
+    const data = await res.json();
+    if(!res.ok) throw new Error(data.error || "Something went wrong.");
+    render(data.result);
+  }catch(e){ err.textContent = e.message; err.style.display = "block"; }
+  btn.disabled = false; btn.textContent = "Analyze my resume";
+};
+
+
+/* ---------- first page extras ---------- */
+fetch("/api/metrics").then(r => r.json()).then(m => {
+  const t = $("#trained");
+  if(t) t.textContent = `Trained on ${m.total_resumes.toLocaleString()} real resumes across ${Object.keys(m.jobs).length} job types. ${m.accuracy}% correct on resumes it had never seen.`;
+});
+$("#try").onclick = () => {
+  fileIn.value = ""; $("#fname").textContent = "";
+  $("#text").value = SAMPLE; $("#paste").open = true;
+  $("#desired").value = "Data Analyst"; $("#go").click();
+};
+
+/* ---------- results ---------- */
+function render(r){
+  const d = r.desired, m = d || r.best_fit, top = r.top3[0];
+  const total = m.have.length + m.missing.length;
+  const segs = [...m.have.map(()=>"have"), ...m.missing.map(()=>"")]
+    .map((c,i) => `<div class="seg ${c} pop" style="animation-delay:${i*70}ms"></div>`).join("");
+  let note = "";
+  if(d){
+    if(d.is_new_job) note = `The AI was not trained on this newer job, so this match comes only from our skill list for ${esc(d.job)}.`;
+    else if(d.ai_says_best !== d.job) note = `You aimed for ${esc(d.job)}, but the AI thinks your resume reads more like <b>${esc(d.ai_says_best)}</b> (${top.percent}%). The skill plan below still shows how to move toward ${esc(d.job)}.`;
+    else note = `The AI agrees: your resume reads like <b>${esc(d.job)}</b> (${top.percent}%).`;
+  }
+  const bars = r.top3.map(t => `<div class="bar"><span>${esc(t.job)}</span><div class="track"><i style="width:${t.percent}%"></i></div><span class="num">${t.percent}%</span></div>`).join("");
+  const L = m.learning;
+  const steps = L.steps.map(s => `<li data-n="${s.step}"><b>${esc(s.skill)}</b><span class="wk">about ${s.weeks} ${s.weeks>1?"weeks":"week"}</span>
+     <div class="lk">${s.links.map(l => `<a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join("")}</div></li>`).join("");
+  const sc = r.score.score, C = 2*Math.PI*52;
+  $("#out").innerHTML = `
+  <section class="r">
+    <div class="hero">${d ? `<em>${d.match}%</em> ready for ${esc(d.job)}` : `Best fit: <em>${esc(m.job)}</em>`}</div>
+    <div class="strip" aria-label="Skills you have versus need">${segs}</div>
+    <div class="legend"><span><i style="background:var(--green)"></i>${m.have.length} skills you have</span><span><i style="background:var(--line)"></i>${m.missing.length} of ${total} still missing</span></div>
+    <div class="chips">${m.have.map(s=>`<span class="chip">${esc(s)}</span>`).join("")}${m.missing.map(s=>`<span class="chip miss">${esc(s)}</span>`).join("")}</div>
+  </section>
+  <section class="r">
+    ${note ? `<div class="note">${note}</div>` : ""}
+    <h3>What the AI thinks your resume is</h3>
+    <p class="sub" style="margin-bottom:8px">Top 3 job matches from the model we trained.</p>${bars}
+  </section>
+  <section class="r">
+    <h3>${m.missing.length ? `Your learning plan for ${esc(m.job)}` : "You have every skill on our list"}</h3>
+    ${m.missing.length ? `<p class="sub">Learn them in this order. Roughly ${L.total_weeks} weeks if you take them one after another.</p><ol class="path">${steps}</ol>` : ""}
+  </section>
+  <section class="r">
+    <h3>Resume score</h3>
+    <div class="scorebox">
+      <svg class="ring" viewBox="0 0 130 130" role="img" aria-label="Score ${sc} out of 100">
+        <circle cx="65" cy="65" r="52" fill="none" stroke="var(--line)" stroke-width="12"/>
+        <circle cx="65" cy="65" r="52" fill="none" stroke="${sc>=70?"var(--green)":"var(--amber)"}" stroke-width="12" stroke-linecap="round"
+          stroke-dasharray="${C*sc/100} ${C}" transform="rotate(-90 65 65)"/>
+        <text x="65" y="77" text-anchor="middle">${sc}</text></svg>
+      <div>${r.score.tips.length ? `<p><b>To raise it:</b></p><ul class="tips">${r.score.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>` : "<p>Nothing to fix. Your resume covers every check.</p>"}</div>
+    </div>
+  </section>
+  <section class="r">
+    <h3>Skills we found in your resume</h3>
+    <div class="chips">${r.skills_found.map(s=>`<span class="chip plain">${esc(s)}</span>`).join("") || "<span class='sub'>None of the skills on our lists.</span>"}</div>
+  </section>`;
+  $("#out").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+/* ---------- dashboard ---------- */
+async function loadDash(){
+  const m = await (await fetch("/api/metrics")).json();
+  const jobs = Object.entries(m.jobs).sort((a,b) => b[1]-a[1]).slice(0,12);
+  const max = jobs[0][1];
+  const weak = Object.entries(m.per_job_f1).sort((a,b) => a[1]-b[1]).slice(0,10);
+  const bar = (n,v,txt,cls="") => `<div class="bar"><span>${esc(n)}</span><div class="track ${cls}"><i style="width:${v}%"></i></div><span class="num">${txt}</span></div>`;
+  $("#dash").innerHTML = `
+   <div class="facts">
+    <div class="fact"><b>${m.accuracy}%</b><span>correct on unseen resumes</span></div>
+    <div class="fact"><b>${m.top3_accuracy}%</b><span>right job in the top 3 guesses</span></div>
+    <div class="fact"><b>${m.total_resumes.toLocaleString()}</b><span>unique resumes after removing copies</span></div>
+    <div class="fact"><b>${Object.keys(m.jobs).length}</b><span>job types learned</span></div>
+    <div class="fact"><b>${m.analyses}</b><span>resumes analyzed here${m.analyses ? `, average score ${m.avg_score}` : ""}</span></div>
+   </div>
+   <div class="twocol">
+    <div><h3>Jobs with the most training resumes</h3>${jobs.map(([n,c]) => bar(n, 100*c/max, c)).join("")}</div>
+    <div><h3>Where the AI is weakest</h3>
+      <p class="sub" style="margin-bottom:6px">Score out of 100 per job. Jobs with few example resumes score lowest, so more data would help.</p>
+      ${weak.map(([n,v]) => bar(n, v, Math.round(v), "w")).join("")}</div>
+   </div>
+   ${m.top_desired.length ? `<h3 style="margin-top:36px">Jobs people picked most</h3>${m.top_desired.map(([n,c]) => bar(n, 100*c/m.top_desired[0][1], c)).join("")}` : ""}`;
+}
+
+/* ---------- history ---------- */
+async function loadHist(){
+  const rows = await (await fetch("/api/history")).json();
+  $("#hist").innerHTML = rows.length ? `<table><thead><tr><th>When</th><th>File</th><th>AI says</th><th>Desired job</th><th>Match</th><th>Score</th></tr></thead><tbody>
+    ${rows.map(r => `<tr data-id="${r.id}" tabindex="0"><td>${esc(r.created)}</td><td>${esc(r.filename)}</td><td>${esc(r.best_job)} (${r.best_percent}%)</td><td>${esc(r.desired || "-")}</td><td>${r.desired_match ?? "-"}${r.desired_match!=null?"%":""}</td><td>${r.score}</td></tr>`).join("")}</tbody></table>`
+    : `<p class="sub">Nothing here yet. Analyze a resume and it will show up in this list.</p>`;
+  document.querySelectorAll("#hist tbody tr").forEach(tr => {
+    const open = async () => { const d = await (await fetch("/api/history/"+tr.dataset.id)).json(); show("analyze"); render(d.result); };
+    tr.onclick = open; tr.onkeydown = e => { if(e.key === "Enter") open(); };
+  });
+}
+</script>
+</body>
+</html>
