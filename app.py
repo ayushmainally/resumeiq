@@ -63,6 +63,11 @@ def jobs():
                    new=sorted(NEW_JOBS), ocr=ocr.available())
 
 
+@app.route("/api/job-skills")
+def job_skills():
+    return jsonify(JOB_SKILLS)
+
+
 @app.route("/api/analyze", methods=["POST"])
 def api_analyze():
     desired = request.form.get("desired") or None

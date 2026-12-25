@@ -42,10 +42,19 @@ def drop_wishlist(text):
         text = text[:m.start()] + (" " + rest[n.start():] if n else "")
 
 
+def _compile(skill):
+    words = [skill] + ALIASES.get(skill, [])
+    alts = "|".join(re.escape(w) + (r"(?:s|es)?" if w[-1].isalpha() else "") for w in words)
+    return re.compile(r"(?<![a-z0-9+#.])(?:" + alts + r")(?![a-z0-9+#])")
+
+
+_PATTERNS = {s: _compile(s) for s in ALL_SKILLS}  # compiled once, so every analysis is fast
+
+
 def find_skills(text):
     """Which known skills appear in this resume?"""
     low = drop_wishlist(text).lower()
-    return [s for s in ALL_SKILLS if any(_has(low, w) for w in [s] + ALIASES.get(s, []))]
+    return [s for s, p in _PATTERNS.items() if p.search(low)]
 
 
 def predict_top3(text):

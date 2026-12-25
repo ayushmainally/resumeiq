@@ -3,27 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F4F7FB">
 <title>ResumeIQ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306D6C9'/%3E%3Cpath d='M9 17l5 5 9-11' fill='none' stroke='%230B1120' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#EEF1F6; --paper:#fff; --ink:#0E1A2B; --muted:#5A667A; --line:#D5DBE6;
-  --blue:#1F3DFF; --blue-soft:#E4E9FF; --green:#0E9F6E; --amber:#E8890C; --amber-soft:#FFF1DC;
+  --bg:#F4F7FB; --paper:#FFFFFF; --ink:#0B1120; --muted:#64748B; --line:#E2E8F0;
+  --cyan:#06D6C9; --sky:#38BDF8; --hover:#E6FFFB; --green:#10B981; --amber:#F59E0B; --red:#EF4444;
+  --green-t:rgba(16,185,129,.16); --amber-t:rgba(245,158,11,.2); --red-t:rgba(239,68,68,.1); --sky-t:rgba(56,189,248,.2);
   --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Instrument Sans",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
-a{color:var(--blue)}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-header{display:flex;align-items:center;justify-content:space-between;padding:18px 40px;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-tap-highlight-color:transparent}
+a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--sky);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{background:var(--hover)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+button{touch-action:manipulation}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 40px;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .brand{font:800 26px var(--display);letter-spacing:-.02em}
-.brand span{color:var(--blue)}
+.brand span{background:var(--cyan);padding:0 6px;border-radius:6px;margin-left:2px}
 nav{display:flex;gap:6px}
-nav button{font:600 16px var(--body);background:none;border:0;padding:9px 16px;border-radius:8px;color:var(--muted);cursor:pointer}
-nav button[aria-current=true]{background:var(--blue-soft);color:var(--blue)}
+nav button{font:600 16px var(--body);background:none;border:0;padding:10px 16px;min-height:44px;border-radius:8px;color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
+nav button:hover{background:var(--hover);color:var(--ink)}
+nav button[aria-current=true]{background:var(--hover);color:var(--ink);box-shadow:inset 0 -3px 0 var(--cyan)}
 main{max-width:1320px;margin:0 auto;padding:36px 40px 80px}
-.view{display:none}.view.on{display:block}
+.view{display:none}.view.on{display:block;animation:fade .3s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{opacity:.7}}
 .layout{display:grid;grid-template-columns:380px 1fr;gap:48px;align-items:start}
 h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.1}
 h2{font-size:30px;margin-bottom:6px}
@@ -32,65 +43,72 @@ h3{font-size:21px;margin-bottom:10px}
 
 /* input panel */
 .panel{position:sticky;top:96px}
-.sheet{display:block;border:2px dashed #9AA6BD;border-radius:16px;padding:34px 22px;text-align:center;background:var(--paper);cursor:pointer;transition:border-color .15s,background .15s}
-.sheet:hover,.sheet.drag{border-color:var(--blue);background:var(--blue-soft)}
+.sheet{display:block;border:2px dashed var(--sky);border-radius:16px;padding:34px 22px;text-align:center;background:var(--paper);cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.sheet:hover,.sheet.drag{border-color:var(--cyan);background:var(--hover);transform:translateY(-2px)}
 .sheet b{font:600 19px var(--display);display:block;margin-bottom:4px}
 .sheet small{color:var(--muted)}
 .sheet input{position:absolute;opacity:0;width:1px;height:1px}
-.fname{margin-top:12px;font-weight:600;color:var(--green);word-break:break-all}
+.fname{margin-top:12px;font-weight:600;color:var(--ink);word-break:break-all}
+.fname:not(:empty)::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:8px}
 label.l{display:block;font-weight:600;margin:22px 0 6px}
-select,textarea{width:100%;font:400 16px var(--body);padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+select,textarea{width:100%;font:400 16px var(--body);padding:12px;min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);transition:border-color .15s,box-shadow .15s}
+select:focus,textarea:focus{outline:0;border-color:var(--cyan);box-shadow:0 0 0 3px var(--sky-t)}
 textarea{min-height:120px;resize:vertical}
-details{margin-top:16px}summary{cursor:pointer;color:var(--blue);font-weight:500}
-.go{width:100%;margin-top:24px;font:600 18px var(--body);padding:15px;border:0;border-radius:10px;background:var(--blue);color:#fff;cursor:pointer;transition:transform .1s}
-.go:active{transform:scale(.98)}.go:disabled{opacity:.6;cursor:wait}
-.err{margin-top:14px;padding:12px 14px;border-radius:8px;background:var(--amber-soft);color:#7A4400;display:none}
-.link{background:none;border:0;color:var(--blue);font:500 15px var(--body);cursor:pointer;padding:6px 0}
+details{margin-top:16px}summary{cursor:pointer;font-weight:500;padding:8px 0;text-decoration:underline;text-decoration-color:var(--sky);text-decoration-thickness:2px;text-underline-offset:3px}
+.go{width:100%;margin-top:24px;font:600 18px var(--body);min-height:54px;padding:14px;border:0;border-radius:10px;background:var(--cyan);color:var(--ink);cursor:pointer;transition:transform .15s var(--ease),box-shadow .15s}
+.go:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(6,214,201,.35)}
+.go:active{transform:scale(.98)}.go:disabled{cursor:wait}
+.go.loading{animation:pulse 1.1s ease-in-out infinite}
+.err{margin-top:14px;padding:12px 14px;border-radius:8px;background:var(--red-t);border-left:4px solid var(--red);display:none}
+.link{background:none;border:0;color:var(--ink);font:500 15px var(--body);cursor:pointer;padding:12px 0;min-height:44px;text-decoration:underline;text-decoration-color:var(--sky);text-decoration-thickness:2px;text-underline-offset:3px}
 
-/* results */
-#out{scroll-margin-top:100px}
+/* first page */
 .empty{padding:20px 0 0;max-width:640px}
-.try{font:600 16px var(--body);padding:11px 18px;border-radius:9px;border:2px solid var(--blue);background:none;color:var(--blue);cursor:pointer;margin-bottom:34px}
-.try:hover{background:var(--blue-soft)}
+.empty h2{font-size:42px;margin-bottom:12px}
+.try{font:600 16px var(--body);min-height:48px;padding:11px 18px;border-radius:9px;border:2px solid var(--cyan);background:none;color:var(--ink);cursor:pointer;margin-bottom:34px;transition:background .15s,transform .15s}
+.try:hover{background:var(--hover);transform:translateY(-2px)}
 .example{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 26px 20px;margin-bottom:34px}
 .ex-cap{display:inline-block;font-size:14px;font-weight:600;color:var(--muted);background:var(--bg);padding:3px 10px;border-radius:5px;margin-bottom:12px}
-.ex-hero{font:800 34px/1.1 var(--display);letter-spacing:-.02em;margin-bottom:12px}.ex-hero em{font-style:normal;color:var(--blue)}
+.ex-hero{font:800 34px/1.1 var(--display);letter-spacing:-.02em;margin-bottom:12px}
+.ex-hero em,.hero em{font-style:normal;background:linear-gradient(transparent 62%,var(--cyan) 62%);padding:0 6px;border-radius:2px}
 .ex-plan{margin-top:12px;color:var(--muted);font-size:15px}
 ol.how{list-style:none;padding:0;display:grid;gap:12px;margin-bottom:26px;counter-reset:h}
 ol.how li{counter-increment:h;display:flex;gap:14px;align-items:baseline}
-ol.how li::before{content:counter(h);flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font:600 14px/28px var(--body);text-align:center}
+ol.how li::before{content:counter(h);flex:none;width:28px;height:28px;border-radius:50%;background:var(--cyan);color:var(--ink);font:700 14px/28px var(--body);text-align:center}
 .trained{color:var(--muted);font-size:15px}
-.empty h2{font-size:42px;margin-bottom:12px}
-.hero{font:800 clamp(38px,5vw,64px)/1 var(--display);letter-spacing:-.03em;margin-bottom:22px}
-.hero em{font-style:normal;color:var(--blue)}
+
+/* results */
+.hero{font:800 clamp(36px,5vw,64px)/1.05 var(--display);letter-spacing:-.03em;margin-bottom:22px}
 .strip{display:flex;gap:6px;margin:6px 0 14px}
-.seg{flex:1;height:18px;border-radius:4px;background:var(--line);transform-origin:left;transition:background .3s}
+.seg{flex:1;height:18px;border-radius:4px;background:var(--line);transform-origin:left}
 .seg.have{background:var(--green)}
 .seg.pop{animation:pop .5s both}
-@keyframes pop{from{transform:scaleY(.2);background:var(--line)}to{transform:scaleY(1)}}
-.legend{display:flex;gap:22px;color:var(--muted);font-size:15px;margin-bottom:6px}
+@keyframes pop{from{transform:scaleY(.2);opacity:.3}to{transform:scaleY(1);opacity:1}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--muted);font-size:15px;margin-bottom:6px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
-.chip{padding:5px 11px;border-radius:5px;font-size:15px;font-weight:500;background:#E3F5EE;color:#0A6B4A}
-.chip.miss{background:var(--amber-soft);color:#7A4400}
-.chip.plain{background:#E6EAF2;color:var(--ink)}
-section.r{padding:30px 0;border-top:1px solid var(--line)}
+.chip{padding:5px 11px;border-radius:6px;font-size:15px;font-weight:500;background:var(--green-t);color:var(--ink);border:1px solid var(--green)}
+.chip.miss{background:var(--amber-t);border-color:var(--amber)}
+.chip.plain{background:var(--sky-t);border-color:var(--sky)}
+section.r{padding:30px 0;border-top:1px solid var(--line);animation:rise .55s var(--ease) both}
 section.r:first-of-type{border-top:0;padding-top:0}
-.note{background:var(--blue-soft);padding:14px 16px;border-radius:10px;margin-bottom:22px}
+.note{background:var(--hover);border-left:4px solid var(--cyan);padding:14px 16px;border-radius:0 10px 10px 0;margin-bottom:22px}
 .bar{display:grid;grid-template-columns:200px 1fr 64px;gap:14px;align-items:center;margin:9px 0;font-size:16px}
-.track{height:12px;background:var(--line);border-radius:4px;overflow:hidden}
-.track i{display:block;height:100%;background:var(--blue);border-radius:4px}
+.track{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--cyan);border-radius:6px;transition:width .9s var(--ease)}
+.track.s i{background:var(--sky)}
 .track.w i{background:var(--amber)}
 .num{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 ol.path{list-style:none;padding:0;border-left:3px solid var(--line);margin-left:8px}
 ol.path li{padding:0 0 22px 26px;position:relative}
-ol.path li::before{content:attr(data-n);position:absolute;left:-17px;top:0;width:31px;height:31px;border-radius:50%;background:var(--blue);color:#fff;font:600 15px/31px var(--body);text-align:center}
+ol.path li::before{content:attr(data-n);position:absolute;left:-17px;top:0;width:31px;height:31px;border-radius:50%;background:var(--cyan);color:var(--ink);font:700 15px/31px var(--body);text-align:center}
 ol.path b{font:600 19px var(--display)}
 ol.path .wk{color:var(--muted);margin-left:8px;font-size:15px}
 ol.path .lk{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:4px;font-size:15px}
 .scorebox{display:flex;gap:30px;align-items:center;flex-wrap:wrap}
 .ring{width:130px;height:130px;flex:none}
 .ring text{font:800 38px var(--display);fill:var(--ink)}
+.ring .arc{transition:stroke-dasharray 1.1s var(--ease)}
 ul.tips{padding-left:20px}ul.tips li{margin:5px 0}
 
 /* dashboard + history */
@@ -100,13 +118,83 @@ ul.tips{padding-left:20px}ul.tips li{margin:5px 0}
 .fact b{display:block;font:800 52px/1 var(--display);letter-spacing:-.03em}
 .fact span{color:var(--muted);font-size:15px}
 .twocol{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:30px}
+.tw{overflow-x:auto}
 table{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px}
+.tw table{min-width:640px}
 th{text-align:left;color:var(--muted);font-weight:500;padding:10px;border-bottom:2px solid var(--line)}
 td{padding:12px 10px;border-bottom:1px solid var(--line)}
-tbody tr{cursor:pointer}tbody tr:hover{background:var(--blue-soft)}
+tbody tr{cursor:pointer;transition:background .15s}tbody tr:hover{background:var(--hover)}
+
 @media(max-width:980px){.layout{grid-template-columns:1fr;gap:28px}.panel{position:static}.twocol{grid-template-columns:1fr}.bar{grid-template-columns:130px 1fr 56px}header{padding:14px 18px}main{padding:24px 18px 60px}.fact+.fact{border-left:0;padding-left:0}}
-@media(max-width:600px){header{flex-wrap:wrap;gap:6px;padding:12px 14px}.brand{font-size:23px}nav{width:100%}nav button{flex:1;padding:9px 6px;font-size:15px}h2{font-size:26px}.empty h2{font-size:32px}.example{padding:18px}.ex-hero{font-size:28px}.facts .fact{flex:1 1 100%;padding-left:0!important;border-left:0!important}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:600px){header{flex-wrap:wrap;gap:6px;padding:12px 14px}.brand{font-size:23px}nav{width:100%}nav button{flex:1;padding:9px 6px;font-size:15px}h2{font-size:26px}.empty h2{font-size:32px}.example{padding:18px}.ex-hero{font-size:28px}.fact{flex:1 1 100%;padding-left:0!important;border-left:0!important}.bar{grid-template-columns:96px 1fr 50px;gap:10px;font-size:15px}.sheet{padding:28px 16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- pictures + new interactive parts ---------- */
+#out{scroll-margin-top:100px}
+.empty-top{display:grid;grid-template-columns:1fr 250px;gap:20px;align-items:center;margin-bottom:14px}
+.illus{width:100%;height:auto;display:block}
+@keyframes float{50%{transform:translateY(-7px)}}
+@keyframes scan{from{transform:translateY(0)}to{transform:translateY(150px)}}
+@keyframes pop2{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.float{animation:float 4.5s ease-in-out infinite}
+.d1{animation-delay:-1.2s}.d2{animation-delay:-2.6s}.d3{animation-delay:-3.4s}
+.scanbar{animation:scan 3.2s ease-in-out infinite alternate}
+ol.how li{align-items:center}
+ol.how li::before{content:none}
+.ico{flex:none;width:36px;height:36px;border-radius:50%;background:var(--cyan);display:grid;place-items:center}
+.ico svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.loading{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center;padding:30px 0;max-width:640px}
+.steps{list-style:none;padding:0;display:grid;gap:14px}
+.steps li{display:flex;gap:12px;align-items:center;color:var(--muted);transition:color .3s}
+.steps li i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);transition:all .3s;flex:none}
+.steps li.on{color:var(--ink);font-weight:600}
+.steps li.on i{border-color:var(--cyan);background:var(--cyan);box-shadow:0 0 0 4px var(--hover)}
+.steps li.done{color:var(--ink)}.steps li.done i{background:var(--green);border-color:var(--green)}
+
+.ready{font-size:20px;margin:-8px 0 14px}.ready b{font:800 34px var(--display)}
+.hint{color:var(--muted);font-size:15px;margin:2px 0 6px}
+button.chip{font-family:inherit;cursor:pointer;transition:transform .12s,background .15s,border-color .15s}
+button.chip.miss:hover{transform:translateY(-2px);background:var(--hover);border-color:var(--cyan)}
+button.chip.miss.sel{background:var(--cyan);border-color:var(--cyan);font-weight:600}
+button.chip.miss.sel::before{content:"\2713\00a0"}
+.seg{transition:background .3s}
+.seg.plan{background:var(--cyan)}
+.badge{display:none;align-items:center;gap:8px;background:var(--green);color:var(--ink);font-weight:700;padding:6px 16px;border-radius:999px;margin-bottom:12px}
+.badge.on{display:inline-flex;animation:pop2 .5s var(--ease)}
+
+.planctl{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:8px 0 24px}
+.planctl .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+input[type=range]{flex:1;min-width:160px;accent-color:var(--cyan);height:30px}
+.eta{margin-top:8px}
+.prog{display:flex;align-items:center;gap:12px;margin-top:10px}.prog .track{flex:1}
+.prog span{font-size:15px;color:var(--muted);white-space:nowrap}
+.tick{display:flex;gap:10px;align-items:center;cursor:pointer}
+.tick input{width:22px;height:22px;accent-color:var(--cyan);flex:none}
+ol.path li.done b{text-decoration:line-through;text-decoration-color:var(--cyan);text-decoration-thickness:3px;color:var(--muted)}
+
+.search{max-width:520px;margin-bottom:18px}
+.cmp{position:sticky;top:76px;z-index:4;background:var(--paper);border:1px solid var(--cyan);border-radius:12px;padding:14px 18px;margin-bottom:18px;display:none}
+.cmp.on{display:block;animation:rise .3s var(--ease) both}
+.cmp h3{font-size:18px}
+.jobgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.job{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;transition:transform .15s var(--ease),border-color .15s,box-shadow .15s;position:relative}
+.job:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 8px 18px rgba(11,23,32,.07)}
+.job.open{grid-column:1/-1;border-color:var(--cyan);background:var(--hover);transform:none}
+.job b{font:600 18px var(--display);display:block;padding-right:92px}
+.job small{color:var(--muted)}
+.job .mini{margin:10px 0 4px;height:8px}
+.pick{position:absolute;top:12px;right:12px;font-size:14px;display:flex;gap:6px;align-items:center;cursor:pointer}
+.pick input{width:18px;height:18px;accent-color:var(--cyan)}
+.job .try{margin:12px 0 0;min-height:44px}
+.bar[data-open]{cursor:pointer}
+.bar[data-open]:hover>span:first-child{text-decoration:underline;text-decoration-color:var(--sky);text-decoration-thickness:2px}
+.nothing{text-align:center;padding:40px 10px;color:var(--muted);max-width:360px;margin:0 auto}
+.nothing svg{width:150px;height:auto;margin-bottom:8px}
+
+@media(max-width:980px){.empty-top{grid-template-columns:1fr 150px}}
+@media(max-width:600px){.empty-top{grid-template-columns:1fr}.empty-top .illus{max-width:200px;margin:0 auto;order:-1}.loading{grid-template-columns:1fr;justify-items:center}.cmp{top:120px}.pick{position:static;margin-bottom:6px}.job b{padding-right:0}}
+
 </style>
 </head>
 <body>
@@ -114,6 +202,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--blue-soft)}
   <div class="brand">Resume<span>IQ</span></div>
   <nav aria-label="Main">
     <button data-view="analyze" aria-current="true">Analyze</button>
+    <button data-view="explore">Explore</button>
     <button data-view="dash">Dashboard</button>
     <button data-view="history">History</button>
   </nav>
@@ -141,22 +230,40 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--blue-soft)}
   </aside>
   <div id="out">
     <div class="empty" id="empty">
-      <h2>See how ready you are for the job you want.</h2>
-      <p class="sub">Upload a resume and pick a job. You get a readiness score, the skills you are missing, a step-by-step plan to learn them, and a score for the resume itself.</p>
-      <button class="try" id="try" type="button">Try it with a sample resume</button>
-
+      <div class="empty-top">
+        <div>
+          <h2>See how ready you are for the job you want.</h2>
+          <p class="sub">Upload a resume and pick a job. You get a readiness score, the skills you are missing, a step-by-step plan to learn them, and a score for the resume itself.</p>
+          <button class="try" id="try" type="button">Try it with a sample resume</button>
+        </div>
+        <svg class="illus" viewBox="0 0 260 230" role="img" aria-label="A resume being scanned for skills"><circle cx="130" cy="118" r="104" fill="#E6FFFB"/>
+<rect x="55" y="28" width="132" height="172" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<circle cx="82" cy="58" r="13" fill="#38BDF8"/>
+<rect x="102" y="49" width="64" height="8" rx="4" fill="#0B1120"/>
+<rect x="102" y="64" width="42" height="6" rx="3" fill="#E2E8F0"/>
+<rect x="70" y="90" width="100" height="6" rx="3" fill="#E2E8F0"/>
+<rect x="70" y="104" width="86" height="6" rx="3" fill="#06D6C9"/>
+<rect x="70" y="118" width="104" height="6" rx="3" fill="#E2E8F0"/>
+<rect x="70" y="132" width="70" height="6" rx="3" fill="#06D6C9"/>
+<rect x="70" y="146" width="96" height="6" rx="3" fill="#E2E8F0"/>
+<rect x="70" y="160" width="58" height="6" rx="3" fill="#10B981"/>
+<rect x="70" y="174" width="88" height="6" rx="3" fill="#E2E8F0"/>
+<rect class="scanbar" x="55" y="36" width="132" height="4" rx="2" fill="#06D6C9" opacity=".85"/><g class="float"><rect x="172" y="26" width="66" height="26" rx="13" fill="#10B981"/><text x="205" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#0B1120" font-family="Instrument Sans,sans-serif">Python</text></g>
+<g class="float d1"><rect x="10" y="96" width="48" height="26" rx="13" fill="#38BDF8"/><text x="34" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#0B1120" font-family="Instrument Sans,sans-serif">SQL</text></g>
+<g class="float d2"><rect x="176" y="186" width="62" height="26" rx="13" fill="#F59E0B"/><text x="207" y="204" text-anchor="middle" font-size="13" font-weight="700" fill="#0B1120" font-family="Instrument Sans,sans-serif">Docker</text></g>
+<g class="float d3"><circle cx="196" cy="124" r="30" fill="rgba(56,189,248,.18)" stroke="#0B1120" stroke-width="6"/><line x1="218" y1="146" x2="240" y2="168" stroke="#0B1120" stroke-width="8" stroke-linecap="round"/></g></svg>
+      </div>
       <div class="example" aria-label="Example result">
         <div class="ex-cap">Example result</div>
         <div class="ex-hero"><em>60%</em> ready for Data Analyst</div>
         <div class="strip"><div class="seg have"></div><div class="seg have"></div><div class="seg have"></div><div class="seg have"></div><div class="seg have"></div><div class="seg have"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div></div>
         <div class="chips"><span class="chip">excel</span><span class="chip">sql</span><span class="chip">python</span><span class="chip miss">power bi</span><span class="chip miss">tableau</span><span class="chip miss">statistics</span></div>
-        <p class="ex-plan"><b>Then:</b> a plan with the missing skills in order, time needed, and free courses for each.</p>
+        <p class="ex-plan"><b>Then:</b> tap a missing skill to see your score change, and follow a plan with time and free courses for each.</p>
       </div>
-
       <ol class="how">
-        <li><b>Upload</b> your resume as a PDF or photo, or paste the text.</li>
-        <li><b>Choose</b> the job you want, or let the AI decide.</li>
-        <li><b>Follow</b> the plan to close the gaps.</li>
+        <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg></span><span><b>Upload</b> your resume as a PDF or photo, or paste the text.</span></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span><span><b>Choose</b> the job you want, or let the AI decide.</span></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg></span><span><b>Follow</b> the plan to close the gaps.</span></li>
       </ol>
       <p class="trained" id="trained"></p>
     </div>
@@ -164,10 +271,19 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--blue-soft)}
  </div>
 </div>
 
+<!-- EXPLORE -->
+<div id="view-explore" class="view">
+  <h2>Explore jobs</h2>
+  <p class="sub">Search all 54 jobs, open one to see its skills, or tick Compare on up to three jobs. Analyze a resume first to see your own match on every card.</p>
+  <input class="search" id="q" type="search" placeholder="Search a job or a skill, like banking or python" aria-label="Search jobs" style="width:100%;font:400 16px var(--body);padding:12px;min-height:48px;border:1px solid var(--line);border-radius:8px">
+  <div class="cmp" id="cmp"></div>
+  <div class="jobgrid" id="jobgrid"></div>
+</div>
+
 <!-- DASHBOARD -->
 <div id="view-dash" class="view">
   <h2>How the AI performs</h2>
-  <p class="sub">Numbers from testing on resumes the AI never saw while learning.</p>
+  <p class="sub">Numbers from testing on resumes the AI never saw while learning. Click a job bar to explore its skills.</p>
   <div id="dash"></div>
 </div>
 
@@ -180,32 +296,56 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--blue-soft)}
 </main>
 
 <script>
-const $ = s => document.querySelector(s);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const SAMPLE = `Priya Sharma | priya@example.com | +91 98765 43210 | github.com/priya
 Summary: Second-year student interested in data and AI.
 Education: B.Tech in Artificial Intelligence and Machine Learning, 2027.
 Skills: Python, SQL, Excel, pandas, numpy, data visualization, statistics, git.
 Projects: Built a sales dashboard that cut reporting time by 40%. Trained a machine learning model with scikit-learn to predict house prices with 85% accuracy. Cleaned data of 20000 rows.
 Internship: Data intern for 2 months, analysed customer data using SQL and Excel.`;
+const SHEET = `<circle cx="130" cy="118" r="104" fill="#E6FFFB"/>
+<rect x="55" y="28" width="132" height="172" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<circle cx="82" cy="58" r="13" fill="#38BDF8"/>
+<rect x="102" y="49" width="64" height="8" rx="4" fill="#0B1120"/>
+<rect x="102" y="64" width="42" height="6" rx="3" fill="#E2E8F0"/>
+<rect x="70" y="90" width="100" height="6" rx="3" fill="#E2E8F0"/>
+<rect x="70" y="104" width="86" height="6" rx="3" fill="#06D6C9"/>
+<rect x="70" y="118" width="104" height="6" rx="3" fill="#E2E8F0"/>
+<rect x="70" y="132" width="70" height="6" rx="3" fill="#06D6C9"/>
+<rect x="70" y="146" width="96" height="6" rx="3" fill="#E2E8F0"/>
+<rect x="70" y="160" width="58" height="6" rx="3" fill="#10B981"/>
+<rect x="70" y="174" width="88" height="6" rx="3" fill="#E2E8F0"/>
+<rect class="scanbar" x="55" y="36" width="132" height="4" rx="2" fill="#06D6C9" opacity=".85"/>`;
+const EMPTY = $("#out").innerHTML;
+let R = null, SEL = new Set(), HOURS = 8, JOBS = {}, NEWJ = new Set(), OPEN = null, CMP = [], LOAD = null, METRICS = null;
 
 /* ---------- navigation ---------- */
 function show(v){
-  document.querySelectorAll(".view").forEach(e => e.classList.toggle("on", e.id === "view-"+v));
-  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.view === v));
+  $$(".view").forEach(e => e.classList.toggle("on", e.id === "view-"+v));
+  $$("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.view === v));
   if(v === "dash") loadDash();
   if(v === "history") loadHist();
+  if(v === "explore") renderExplore();
+  window.scrollTo({top:0});
 }
-document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.view));
+$$("nav button").forEach(b => b.onclick = () => show(b.dataset.view));
+
+/* ---------- start-up data ---------- */
+Promise.all([fetch("/api/jobs").then(r => r.json()), fetch("/api/job-skills").then(r => r.json())]).then(([j, all]) => {
+  JOBS = all; NEWJ = new Set(j.new);
+  if(!j.ocr) $(".sheet small").textContent = "PDF with real text, or a .txt file. Scans and photos are not supported on this version.";
+  const opt = a => a.map(x => `<option>${esc(x)}</option>`).join("");
+  $("#desired").insertAdjacentHTML("beforeend", `<optgroup label="Jobs the AI was trained on">${opt(j.trained)}</optgroup><optgroup label="Newer jobs (matched by skill list)">${opt(j.new)}</optgroup>`);
+});
+function fillTrained(){
+  const go = m => { const t = $("#trained"); if(t) t.textContent = `Trained on ${m.total_resumes.toLocaleString()} real resumes across ${Object.keys(m.jobs).length} job types. ${m.accuracy}% correct on resumes it had never seen.`; };
+  if(METRICS) go(METRICS); else fetch("/api/metrics").then(r => r.json()).then(m => { METRICS = m; go(m); });
+}
+fillTrained();
 
 /* ---------- inputs ---------- */
-fetch("/api/jobs").then(r => r.json()).then(j => {
-  if(!j.ocr) document.querySelector(".sheet small").textContent = "PDF with real text, or a .txt file. Scans and photos are not supported on this version.";
-  const opt = a => a.map(x => `<option>${esc(x)}</option>`).join("");
-  $("#desired").insertAdjacentHTML("beforeend",
-    `<optgroup label="Jobs the AI was trained on">${opt(j.trained)}</optgroup>
-     <optgroup label="Newer jobs (matched by skill list)">${opt(j.new)}</optgroup>`);
-});
 const fileIn = $("#file"), sheet = $("#sheet");
 fileIn.onchange = () => $("#fname").textContent = fileIn.files[0] ? fileIn.files[0].name : "";
 ["dragover","dragenter"].forEach(e => sheet.addEventListener(e, ev => {ev.preventDefault(); sheet.classList.add("drag");}));
@@ -213,70 +353,102 @@ fileIn.onchange = () => $("#fname").textContent = fileIn.files[0] ? fileIn.files
 sheet.addEventListener("drop", ev => {fileIn.files = ev.dataTransfer.files; fileIn.onchange();});
 $("#sample").onclick = () => $("#text").value = SAMPLE;
 
+function showLoading(){
+  const steps = ["Reading your resume", "Finding your skills", "Matching 54 jobs", "Building your plan"];
+  $("#out").innerHTML = `<div class="loading"><svg class="illus" viewBox="0 0 260 230" aria-hidden="true">${SHEET}</svg><ul class="steps" aria-live="polite">${steps.map(s => `<li><i></i>${s}</li>`).join("")}</ul></div>`;
+  const lis = $$("#out .steps li"); let i = 0; lis[0].classList.add("on");
+  clearInterval(LOAD);
+  LOAD = setInterval(() => { if(i < lis.length - 1){ lis[i].classList.replace("on","done"); i++; lis[i].classList.add("on"); } }, 1000);
+  $("#out").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
 $("#go").onclick = async () => {
   const err = $("#err"); err.style.display = "none";
   if(!fileIn.files[0] && !$("#text").value.trim()){ err.textContent = "Add a resume first: upload a file or paste the text."; err.style.display = "block"; return; }
   const fd = new FormData();
   if(fileIn.files[0]) fd.append("file", fileIn.files[0]); else fd.append("text", $("#text").value);
   fd.append("desired", $("#desired").value);
-  const btn = $("#go"); btn.disabled = true; btn.textContent = "Reading your resume... (scans take a few seconds more)";
+  const btn = $("#go"); btn.disabled = true; btn.classList.add("loading"); btn.textContent = "Reading your resume...";
+  showLoading();
   try{
     const res = await fetch("/api/analyze", {method:"POST", body:fd});
     const data = await res.json();
     if(!res.ok) throw new Error(data.error || "Something went wrong.");
     render(data.result);
-  }catch(e){ err.textContent = e.message; err.style.display = "block"; }
-  btn.disabled = false; btn.textContent = "Analyze my resume";
+  }catch(e){
+    clearInterval(LOAD); $("#out").innerHTML = R ? "" : EMPTY; if(!R) fillTrained();
+    err.textContent = e.message; err.style.display = "block";
+  }
+  btn.disabled = false; btn.classList.remove("loading"); btn.textContent = "Analyze my resume";
 };
 
-
-/* ---------- first page extras ---------- */
-fetch("/api/metrics").then(r => r.json()).then(m => {
-  const t = $("#trained");
-  if(t) t.textContent = `Trained on ${m.total_resumes.toLocaleString()} real resumes across ${Object.keys(m.jobs).length} job types. ${m.accuracy}% correct on resumes it had never seen.`;
-});
-$("#try").onclick = () => {
-  fileIn.value = ""; $("#fname").textContent = "";
-  $("#text").value = SAMPLE; $("#paste").open = true;
-  $("#desired").value = "Data Analyst"; $("#go").click();
-};
+/* ---------- light animations ---------- */
+function countTo(el, from, to, dur = 600){
+  cancelAnimationFrame(el._raf);
+  if(reduce || from === to){ el.textContent = to; return; }
+  const t0 = performance.now();
+  (function tick(t){ const p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))); if(p < 1) el._raf = requestAnimationFrame(tick); })(t0);
+}
+function animateIn(root){
+  root.querySelectorAll("section.r").forEach((s,i) => s.style.animationDelay = i*90 + "ms");
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    root.querySelectorAll("[data-w]").forEach(e => e.style.width = e.dataset.w + "%");
+    root.querySelectorAll("[data-dash]").forEach(e => e.style.strokeDasharray = e.dataset.dash);
+  }));
+  root.querySelectorAll(".cu").forEach(el => {
+    const to = +el.dataset.to, dec = +(el.dataset.dec || 0), loc = el.dataset.loc;
+    const fmt = v => dec ? v.toFixed(dec) : (loc ? Math.round(v).toLocaleString() : Math.round(v));
+    if(reduce){ el.textContent = fmt(to); return; }
+    const t0 = performance.now();
+    (function tick(t){ const p = Math.min(1, (t - t0) / 900); el.textContent = fmt(to * (1 - Math.pow(1 - p, 3))); if(p < 1) requestAnimationFrame(tick); })(t0);
+  });
+}
 
 /* ---------- results ---------- */
 function render(r){
-  const d = r.desired, m = d || r.best_fit, top = r.top3[0];
+  clearInterval(LOAD); R = r; SEL = new Set();
+  const d = r.desired, m = d || r.best_fit, top = r.top3[0], L = m.learning;
   const total = m.have.length + m.missing.length;
-  const segs = [...m.have.map(()=>"have"), ...m.missing.map(()=>"")]
+  const segs = [...m.have.map(() => "have"), ...m.missing.map(() => "")]
     .map((c,i) => `<div class="seg ${c} pop" style="animation-delay:${i*70}ms"></div>`).join("");
   let note = "";
   if(d){
     if(d.is_new_job) note = `The AI was not trained on this newer job, so this match comes only from our skill list for ${esc(d.job)}.`;
     else if(d.ai_says_best !== d.job) note = `You aimed for ${esc(d.job)}, but the AI thinks your resume reads more like <b>${esc(d.ai_says_best)}</b> (${top.percent}%). The skill plan below still shows how to move toward ${esc(d.job)}.`;
     else note = `The AI agrees: your resume reads like <b>${esc(d.job)}</b> (${top.percent}%).`;
+  } else if(r.best_source === "skills"){
+    note = `The trained AI is not sure here (${esc(top.job)}, ${top.percent}%), because it never saw resumes like this. So the headline comes from matching your skills against all 54 jobs.`;
   }
-  if(!d && r.best_source === "skills") note = `The trained AI is not sure here (${esc(top.job)}, ${top.percent}%), because it never saw resumes like this. So the headline comes from matching your skills against all ${54} jobs.`;
-  const sbars = r.by_skills.map(t => `<div class="bar"><span>${esc(t.job)}</span><div class="track"><i style="width:${t.percent}%"></i></div><span class="num">${t.percent}%</span></div>`).join("");
-  const bars = r.top3.map(t => `<div class="bar"><span>${esc(t.job)}</span><div class="track"><i style="width:${t.percent}%"></i></div><span class="num">${t.percent}%</span></div>`).join("");
-  const L = m.learning;
-  const steps = L.steps.map(s => `<li data-n="${s.step}"><b>${esc(s.skill)}</b><span class="wk">about ${s.weeks} ${s.weeks>1?"weeks":"week"}</span>
+  const bar = (t, cls) => `<div class="bar" title="${esc(t.job)}: ${t.percent}%"><span>${esc(t.job)}</span><div class="track ${cls}"><i data-w="${t.percent}" style="width:0"></i></div><span class="num">${t.percent}%</span></div>`;
+  const steps = L.steps.map(s => `<li data-n="${s.step}" data-li="${esc(s.skill)}"><label class="tick"><input type="checkbox" data-skill="${esc(s.skill)}"><b>${esc(s.skill)}</b></label><span class="wk" data-wk="${s.weeks}"></span>
      <div class="lk">${s.links.map(l => `<a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join("")}</div></li>`).join("");
   const sc = r.score.score, C = 2*Math.PI*52;
   $("#out").innerHTML = `
   <section class="r">
-    <div class="hero">${d ? `<em>${d.match}%</em> ready for ${esc(d.job)}` : `Best fit: <em>${esc(m.job)}</em>`}</div>
+    <span class="badge" id="badge">Job-ready: above 80%</span>
+    <div class="hero">${d ? `<em><span id="pct">0</span>%</em> ready for ${esc(d.job)}` : `Best fit: <em>${esc(m.job)}</em>`}</div>
+    ${d ? "" : `<p class="ready"><b id="pct">0</b>% ready for ${esc(m.job)}</p>`}
     <div class="strip" aria-label="Skills you have versus need">${segs}</div>
-    <div class="legend"><span><i style="background:var(--green)"></i>${m.have.length} skills you have</span><span><i style="background:var(--line)"></i>${m.missing.length} of ${total} still missing</span></div>
-    <div class="chips">${m.have.map(s=>`<span class="chip">${esc(s)}</span>`).join("")}${m.missing.map(s=>`<span class="chip miss">${esc(s)}</span>`).join("")}</div>
+    <div class="legend" id="legend"></div>
+    ${m.missing.length ? `<p class="hint">Tap a missing skill to see your readiness if you learn it.</p>` : ""}
+    <div class="chips">${m.have.map(s => `<span class="chip">${esc(s)}</span>`).join("")}${m.missing.map(s => `<button type="button" class="chip miss" data-skill="${esc(s)}" aria-pressed="false">${esc(s)}</button>`).join("")}</div>
   </section>
   <section class="r">
     ${note ? `<div class="note">${note}</div>` : ""}
     <h3>What the AI thinks your resume is</h3>
-    <p class="sub" style="margin-bottom:8px">Top 3 job matches from the model we trained. Percent shows how sure it is.</p>${bars}
+    <p class="sub" style="margin-bottom:8px">Top 3 job matches from the model we trained. Percent shows how sure it is.</p>${r.top3.map(t => bar(t, "")).join("")}
     <h3 style="margin-top:26px">Best matches by skills</h3>
-    <p class="sub" style="margin-bottom:8px">Checked against all 54 jobs, including the newer ones the AI was not trained on.</p>${sbars}
+    <p class="sub" style="margin-bottom:8px">Checked against all 54 jobs, including the newer ones the AI was not trained on.</p>${r.by_skills.map(t => bar(t, "s")).join("")}
   </section>
   <section class="r">
     <h3>${m.missing.length ? `Your learning plan for ${esc(m.job)}` : "You have every skill on our list"}</h3>
-    ${m.missing.length ? `<p class="sub">Learn them in this order. Roughly ${L.total_weeks} weeks if you take them one after another.</p><ol class="path">${steps}</ol>` : ""}
+    ${m.missing.length ? `
+    <div class="planctl">
+      <div class="row"><label for="hours">Hours per week you can study: <b id="hv">${HOURS}</b></label><input type="range" id="hours" min="2" max="30" step="1" value="${HOURS}"></div>
+      <p class="eta" id="eta"></p>
+      <div class="prog"><div class="track"><i id="progbar" style="width:0"></i></div><span id="progtxt"></span></div>
+    </div>
+    <ol class="path">${steps}</ol>` : ""}
   </section>
   <section class="r">
     <h3>Resume score</h3>
@@ -284,32 +456,89 @@ function render(r){
       <svg class="ring" viewBox="0 0 130 130" role="img" aria-label="Score ${sc} out of 100">
         <circle cx="65" cy="65" r="52" fill="none" stroke="var(--line)" stroke-width="12"/>
         <circle cx="65" cy="65" r="52" fill="none" stroke="${sc>=70?"var(--green)":"var(--amber)"}" stroke-width="12" stroke-linecap="round"
-          stroke-dasharray="${C*sc/100} ${C}" transform="rotate(-90 65 65)"/>
+          class="arc" data-dash="${C*sc/100} ${C}" style="stroke-dasharray:0 ${C}" transform="rotate(-90 65 65)"/>
         <text x="65" y="77" text-anchor="middle">${sc}</text></svg>
-      <div>${r.score.tips.length ? `<p><b>To raise it:</b></p><ul class="tips">${r.score.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>` : "<p>Nothing to fix. Your resume covers every check.</p>"}</div>
+      <div>${r.score.tips.length ? `<p><b>To raise it:</b></p><ul class="tips">${r.score.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "<p>Nothing to fix. Your resume covers every check.</p>"}</div>
     </div>
   </section>
   <section class="r">
     <h3>Skills we found in your resume</h3>
-    <div class="chips">${r.skills_found.map(s=>`<span class="chip plain">${esc(s)}</span>`).join("") || "<span class='sub'>None of the skills on our lists.</span>"}</div>
+    <div class="chips">${r.skills_found.map(s => `<span class="chip plain">${esc(s)}</span>`).join("") || "<span class='sub'>None of the skills on our lists.</span>"}</div>
   </section>`;
+  update();
+  animateIn($("#out"));
   $("#out").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+/* what-if + plan tracker: everything the user ticks changes the numbers live */
+function update(){
+  if(!R) return;
+  const m = R.desired || R.best_fit, have = m.have.length, total = have + m.missing.length;
+  const planned = m.missing.filter(s => SEL.has(s)).length;
+  const pct = Math.round(100 * (have + planned) / total);
+  const el = $("#pct"); if(el) countTo(el, +el.textContent || 0, pct);
+  $$("#out .seg").forEach((s,i) => { if(i >= have) s.classList.toggle("plan", SEL.has(m.missing[i-have])); });
+  $("#legend").innerHTML = `<span><i style="background:var(--green)"></i>${have} skills you have</span>${planned ? `<span><i style="background:var(--cyan)"></i>${planned} you plan to learn</span>` : ""}<span><i style="background:var(--line)"></i>${m.missing.length - planned} of ${total} still missing</span>`;
+  $$("#out button.chip.miss").forEach(c => { const on = SEL.has(c.dataset.skill); c.classList.toggle("sel", on); c.setAttribute("aria-pressed", on); });
+  $("#badge").classList.toggle("on", pct >= 80);
+  if(!m.missing.length) return;
+  let weeks = 0;
+  $$("#out ol.path li").forEach(li => {
+    const sk = li.dataset.li, done = SEL.has(sk), w = Math.max(1, Math.round(+li.querySelector(".wk").dataset.wk * 8 / HOURS));
+    li.classList.toggle("done", done); li.querySelector("input").checked = done;
+    li.querySelector(".wk").textContent = `about ${w} ${w > 1 ? "weeks" : "week"}`;
+    if(!done) weeks += w;
+  });
+  const when = new Date(Date.now() + weeks * 7 * 864e5).toLocaleDateString("en-IN", {day:"numeric", month:"short", year:"numeric"});
+  $("#eta").innerHTML = weeks ? `At ${HOURS} hours a week, the rest takes about <b>${weeks} weeks</b>. You could finish around <b>${when}</b>.` : `Every skill is ticked. Time to update your resume and apply.`;
+  $("#progbar").style.width = (100 * planned / m.missing.length) + "%";
+  $("#progtxt").textContent = `${planned} of ${m.missing.length} ticked`;
+}
+function toggle(skill){ SEL.has(skill) ? SEL.delete(skill) : SEL.add(skill); update(); }
+
+/* ---------- explore + compare ---------- */
+function matchOf(job){
+  if(!R) return null;
+  const f = new Set(R.skills_found), n = JOBS[job];
+  return Math.round(100 * n.filter(s => f.has(s)).length / n.length);
+}
+function renderExplore(){
+  const q = ($("#q").value || "").toLowerCase().trim(), f = R ? new Set(R.skills_found) : new Set();
+  const names = Object.keys(JOBS).filter(j => !q || j.toLowerCase().includes(q) || JOBS[j].some(s => s.includes(q)));
+  $("#jobgrid").innerHTML = names.length ? names.map(j => {
+    const mt = matchOf(j), open = OPEN === j;
+    return `<div class="job ${open ? "open" : ""}" tabindex="0" role="button" data-job="${esc(j)}" aria-expanded="${open}">
+      <label class="pick"><input type="checkbox" data-cmp="${esc(j)}" ${CMP.includes(j) ? "checked" : ""}> Compare</label>
+      <b>${esc(j)}</b><small>${NEWJ.has(j) ? "Skill list only" : "AI-trained"} | ${JOBS[j].length} skills</small>
+      ${mt === null ? "" : `<div class="track mini"><i data-w="${mt}" style="width:0"></i></div><small>Your match: ${mt}%</small>`}
+      ${open ? `<div class="chips">${JOBS[j].map(s => `<span class="chip ${f.has(s) ? "" : "plain"}">${esc(s)}</span>`).join("")}</div><button class="try" type="button" data-pick="${esc(j)}">Use as my desired job</button>` : ""}
+    </div>`; }).join("") : `<div class="nothing"><svg viewBox="0 0 150 120" aria-hidden="true"><circle cx="75" cy="60" r="52" fill="#E6FFFB"/><circle cx="68" cy="54" r="22" fill="none" stroke="#0B1120" stroke-width="5"/><line x1="84" y1="70" x2="102" y2="88" stroke="#0B1120" stroke-width="6" stroke-linecap="round"/></svg><p>No job matches that search.</p></div>`;
+  animateIn($("#jobgrid")); renderCmp();
+}
+function renderCmp(){
+  const p = $("#cmp");
+  if(!CMP.length){ p.classList.remove("on"); return; }
+  const common = CMP.map(j => new Set(JOBS[j])).reduce((a,b) => new Set([...a].filter(x => b.has(x))));
+  p.innerHTML = `<h3>Comparing ${CMP.length} ${CMP.length > 1 ? "jobs" : "job"}</h3>` +
+    CMP.map(j => { const mt = matchOf(j); return `<div class="bar"><span>${esc(j)}</span><div class="track s"><i data-w="${mt ?? 0}" style="width:0"></i></div><span class="num">${mt === null ? "-" : mt + "%"}</span></div>`; }).join("") +
+    (R ? "" : `<p class="hint">Analyze a resume first to see your readiness for each job.</p>`) +
+    (CMP.length > 1 ? `<p style="margin-top:8px"><b>Skills in common:</b></p><div class="chips">${[...common].map(s => `<span class="chip plain">${esc(s)}</span>`).join("") || "<span class='hint'>None</span>"}</div>` : "");
+  p.classList.add("on"); animateIn(p);
 }
 
 /* ---------- dashboard ---------- */
 async function loadDash(){
-  const m = await (await fetch("/api/metrics")).json();
-  const jobs = Object.entries(m.jobs).sort((a,b) => b[1]-a[1]).slice(0,12);
-  const max = jobs[0][1];
+  const m = await (await fetch("/api/metrics")).json(); METRICS = m;
+  const jobs = Object.entries(m.jobs).sort((a,b) => b[1]-a[1]).slice(0,12), max = jobs[0][1];
   const weak = Object.entries(m.per_job_f1).sort((a,b) => a[1]-b[1]).slice(0,10);
-  const bar = (n,v,txt,cls="") => `<div class="bar"><span>${esc(n)}</span><div class="track ${cls}"><i style="width:${v}%"></i></div><span class="num">${txt}</span></div>`;
+  const bar = (n,v,txt,cls="") => `<div class="bar" ${JOBS[n] ? `data-open="${esc(n)}"` : ""} title="${esc(n)}: ${txt}"><span>${esc(n)}</span><div class="track ${cls}"><i data-w="${v}" style="width:0"></i></div><span class="num">${txt}</span></div>`;
   $("#dash").innerHTML = `
    <div class="facts">
-    <div class="fact"><b>${m.accuracy}%</b><span>correct on unseen resumes</span></div>
-    <div class="fact"><b>${m.top3_accuracy}%</b><span>right job in the top 3 guesses</span></div>
-    <div class="fact"><b>${m.total_resumes.toLocaleString()}</b><span>unique resumes after removing copies</span></div>
-    <div class="fact"><b>${Object.keys(m.jobs).length}</b><span>job types learned</span></div>
-    <div class="fact"><b>${m.analyses}</b><span>resumes analyzed here${m.analyses ? `, average score ${m.avg_score}` : ""}</span></div>
+    <div class="fact"><b class="cu" data-to="${m.accuracy}" data-dec="1">0</b><span>% correct on unseen resumes</span></div>
+    <div class="fact"><b class="cu" data-to="${m.top3_accuracy}" data-dec="1">0</b><span>% right job in the top 3 guesses</span></div>
+    <div class="fact"><b class="cu" data-to="${m.total_resumes}" data-loc="1">0</b><span>unique resumes after removing copies</span></div>
+    <div class="fact"><b class="cu" data-to="${Object.keys(m.jobs).length}">0</b><span>job types learned</span></div>
+    <div class="fact"><b class="cu" data-to="${m.analyses}">0</b><span>resumes analyzed here${m.analyses ? `, average score ${m.avg_score}` : ""}</span></div>
    </div>
    <div class="twocol">
     <div><h3>Jobs with the most training resumes</h3>${jobs.map(([n,c]) => bar(n, 100*c/max, c)).join("")}</div>
@@ -318,19 +547,48 @@ async function loadDash(){
       ${weak.map(([n,v]) => bar(n, v, Math.round(v), "w")).join("")}</div>
    </div>
    ${m.top_desired.length ? `<h3 style="margin-top:36px">Jobs people picked most</h3>${m.top_desired.map(([n,c]) => bar(n, 100*c/m.top_desired[0][1], c)).join("")}` : ""}`;
+  animateIn($("#dash"));
 }
 
 /* ---------- history ---------- */
 async function loadHist(){
   const rows = await (await fetch("/api/history")).json();
-  $("#hist").innerHTML = rows.length ? `<table><thead><tr><th>When</th><th>File</th><th>AI says</th><th>Desired job</th><th>Match</th><th>Score</th></tr></thead><tbody>
-    ${rows.map(r => `<tr data-id="${r.id}" tabindex="0"><td>${esc(r.created)}</td><td>${esc(r.filename)}</td><td>${esc(r.best_job)} (${r.best_percent}%)</td><td>${esc(r.desired || "-")}</td><td>${r.desired_match ?? "-"}${r.desired_match!=null?"%":""}</td><td>${r.score}</td></tr>`).join("")}</tbody></table>`
-    : `<p class="sub">Nothing here yet. Analyze a resume and it will show up in this list.</p>`;
-  document.querySelectorAll("#hist tbody tr").forEach(tr => {
-    const open = async () => { const d = await (await fetch("/api/history/"+tr.dataset.id)).json(); show("analyze"); render(d.result); };
+  $("#hist").innerHTML = rows.length ? `<div class="tw"><table><thead><tr><th>When</th><th>File</th><th>AI says</th><th>Desired job</th><th>Match</th><th>Score</th></tr></thead><tbody>
+    ${rows.map(r => `<tr data-id="${r.id}" tabindex="0"><td>${esc(r.created)}</td><td>${esc(r.filename)}</td><td>${esc(r.best_job)} (${r.best_percent}%)</td><td>${esc(r.desired || "-")}</td><td>${r.desired_match ?? "-"}${r.desired_match != null ? "%" : ""}</td><td>${r.score}</td></tr>`).join("")}</tbody></table></div>`
+    : `<div class="nothing"><svg viewBox="0 0 150 120" aria-hidden="true"><circle cx="75" cy="60" r="52" fill="#E6FFFB"/><path d="M42 44h24l8 8h34v38H42z" fill="#FFFFFF" stroke="#0B1120" stroke-width="4" stroke-linejoin="round"/><rect x="52" y="66" width="46" height="5" rx="2.5" fill="#06D6C9"/></svg><p>Nothing here yet. Analyze a resume and it will show up in this list.</p></div>`;
+  $$("#hist tbody tr").forEach(tr => {
+    const open = async () => { const d = await (await fetch("/api/history/" + tr.dataset.id)).json(); show("analyze"); render(d.result); };
     tr.onclick = open; tr.onkeydown = e => { if(e.key === "Enter") open(); };
   });
 }
+
+/* ---------- one place for all clicks on things that get re-drawn ---------- */
+document.addEventListener("click", e => {
+  const chip = e.target.closest("button.chip[data-skill]"); if(chip){ toggle(chip.dataset.skill); return; }
+  if(e.target.closest("#try")){
+    fileIn.value = ""; $("#fname").textContent = ""; $("#text").value = SAMPLE; $("#paste").open = true;
+    $("#desired").value = "Data Analyst"; $("#go").click(); return;
+  }
+  const pick = e.target.closest("[data-pick]");
+  if(pick){ $("#desired").value = pick.dataset.pick; show("analyze"); $("#go").focus(); return; }
+  if(e.target.closest(".pick")) return;
+  const card = e.target.closest(".job"); if(card){ OPEN = OPEN === card.dataset.job ? null : card.dataset.job; renderExplore(); return; }
+  const row = e.target.closest(".bar[data-open]"); if(row){ OPEN = row.dataset.open; $("#q").value = OPEN; show("explore"); }
+});
+document.addEventListener("keydown", e => { if(e.key === "Enter" && e.target.classList && e.target.classList.contains("job")) e.target.click(); });
+document.addEventListener("change", e => {
+  const t = e.target;
+  if(t.matches("input[data-skill]")) toggle(t.dataset.skill);
+  if(t.matches("input[data-cmp]")){
+    const j = t.dataset.cmp;
+    if(t.checked){ if(CMP.length >= 3){ t.checked = false; return; } CMP.push(j); } else CMP = CMP.filter(x => x !== j);
+    renderCmp();
+  }
+});
+document.addEventListener("input", e => {
+  if(e.target.id === "hours"){ HOURS = +e.target.value; $("#hv").textContent = HOURS; update(); }
+  if(e.target.id === "q"){ OPEN = null; renderExplore(); }
+});
 </script>
 </body>
 </html>
